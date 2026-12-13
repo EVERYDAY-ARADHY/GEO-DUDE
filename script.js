@@ -115,7 +115,7 @@ const pairs = [    {prompt: "Start by clicking your Fav Microcontroller",
     {
         prompt: "What is your Fav global 501(c)(3) nonprofit network of student-led high school coding club?",
         left: {
-            name: : "Hack Club",
+            name: "Hack Club",
             img: "hackclub.png",
 
 
@@ -150,8 +150,157 @@ const guesbox = document.getElementById("guessbox");
 const guesstext = document.getElementById("guesstext");
 
 function renderSide(frameEl, capEl, item) {
-    
+    frameEl.innerHTML = "";
+    const img = document.createElement("img");
+    img.src = item.img;
+
+    img.alt = item.name;
+    img.onerror = () => {
+        frameEl.innerHTML = item.fallbackSvg;
+    };
+    frameEl.appendChild(img);
+    capEl.textContent = item.name;
+}   
+
+
+
+function loadPair() {
+    const current = pairs[step];
+    promptext.textContent = current.prompt;
+
+
+    renderSide(leftFrame, leftcaption, current.left);
+
+    renderSide(rightFrame, rightcaption, current.right);
+}
 
 
 
         
+async function updateProgressiveGuess(completedStep) {
+    guesbox.classList.remove("hidden");
+    guesbox.classList.remove("pop");
+
+    void guesbox.offsetWidth;
+    guesbox.classList.add("pop");
+
+    if (completedStep === 1) {
+        guesstext.textContent = "You are on Earth.";
+        return;
+    }
+
+
+    await locationpromise;
+
+    if (!userLocation) {
+        guesstext.textContent = "Your VPN/adblocker is hiding your IP!";
+        return;
+    }
+
+    if (completedStep === 2) {
+        guesstext.textContent = `You are in ${userLocation.country}.`;
+        return;
+    }
+
+
+
+
+    if (completedStep === 3) {
+        guesstext.textContent = `You are in ${userLocation.city}, ${userLocation.region}, ${userLocation.country}.`;
+        return;
+    }
+
+
+    else if (completedStep === 4) {
+        guesstext.textContent = `You are at ${userLocation.lat}, ${userLocation.lon}.`;
+        return;
+    }
+}
+
+function handleChoice() {
+    container.classList.add("fade-out");
+
+
+    setTimeout(async () => {
+        step++;
+        await updateProgressiveGuess(step);
+
+        if (step < pairs.length) {
+            loadPair();
+            container.classList.remove("fade-out");
+        } else {
+            revealMap();
+        }
+    }, 200);
+}
+
+
+
+async function revealMap() {
+    document.getElementById("quiz").classList.add("hidden");
+
+    document.getElementById("result").classList.remove("hidden");
+    
+    await locationpromise;  
+
+    const coordtexts = document.getElementById("resultcoords");
+    const mapbox = document.getElementById("map");
+
+    if (!userLocation) {
+        coordtexts.textContent = "Disable tracker blocking to reveal your city on the map." ;
+        mapbox.classList.add("hidden");
+        return;
+    }
+
+    mapbox.classList.remove("hidden");
+
+    coordtexts.textContent = `${userLocation.lat.toFixed(4)}, ${userLocation.lon.toFixed(4)}`;
+
+    if (map) {
+        map.remove();
+    }
+
+    map = L.map("map", {zoomControl: true, attributionControl: false})
+    .setView([userLocation.lat, userLocation.lon], 10);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19
+    }).addTo(map);
+
+
+    L.circleMarker([userLocation.lat, userLocation.lon], {
+        radius: 9,
+        color: "#000080",
+        fillColor: "#cc0000",
+    fillOpacity: 0.9   
+}).addTo(map); 
+}
+
+
+document.getElementById("leftimage").addEventListener("click", handleChoice);
+
+
+
+
+document.getElementById("rightimage").addEventListener("click", handleChoice);
+
+document.getElementById("retrybtn").addEventListener("click", () => {
+    step = 0;
+    guesbox.classList.add("hidden");
+    document.getElementById("result").classList.add("hidden");
+
+    document.getElementById("quiz").classList.remove("hidden");
+    container.classList.remove("fade-out");
+    loadPair();
+});
+
+
+
+
+
+
+document.getElementById("howbtn").addEventListener("click", () => {
+    document.getElementById("howtext").classList.toggle("hidden");
+});
+
+loadPair();
