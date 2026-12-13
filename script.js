@@ -206,7 +206,8 @@ async function updateProgressiveGuess(completedStep) {
 
 
     if (completedStep === 3) {
-        guesstext.textContent = `You are in ${userLocation.city}, ${userLocation.region}, ${userLocation.country}.`;
+        const state = userLocation.region || userLocation.city;
+        guesstext.textContent = `You are in ${state}.`;
         return;
     }
 
@@ -284,9 +285,28 @@ document.getElementById("leftimage").addEventListener("click", handleChoice);
 
 document.getElementById("rightimage").addEventListener("click", handleChoice);
 
+
+
+const feedbackMsg = document.getElementById("feedbackmsg");
+
+document.getElementById("yesbtn").addEventListener("click", () => {
+    feedbackMsg.textContent = "HEHE we knew it >:)";
+    feedbackMsg.classList.remove("hidden");
+});
+
+document.getElementById("nobtn").addEventListener("click", () => {
+    feedbackMsg.textContent = "OEMJI were sorrry ;-;";
+    feedbackMsg.classList.remove("hidden");
+});
+
+
+
+
 document.getElementById("retrybtn").addEventListener("click", () => {
     step = 0;
     guesbox.classList.add("hidden");
+    feedbackMsg.classList.add("hidden");
+
     document.getElementById("result").classList.add("hidden");
 
     document.getElementById("quiz").classList.remove("hidden");
@@ -301,6 +321,6 @@ document.getElementById("retrybtn").addEventListener("click", () => {
 
 document.getElementById("howbtn").addEventListener("click", () => {
     document.getElementById("howtext").classList.toggle("hidden");
-});
-
+}
+);
 loadPair();
