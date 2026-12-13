@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GEO-DUDE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=space+grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+
+
+<main class="maincolommn">
+    <h1 class="title">GEO-DUDE<span class="tm">™</span></h1>
+
+
+
+
+    <p class="tagline">
+        CANN YOUR CHOICEE IN ROBOTICSSSS REVEALL<br>
+        <span class="highlightt">WHERE YOU LIVEE??????????</span>
+    </p>
+
+
+    <div class="guessbox hidden" id="guessbox">
+        <span class="guesslabel">CURRENT TRIANGULATION</span>
+        <p class="guesstext" id="guesstext">You are on Earth.</p>
+    </div>
+
+
+    <div id="quiz">
+        <p class="prompt" id="prompttextt">Start by clicking your Fav Microcontroller</p>
+   
+
+        <div class="containerr" id="containerr">
+            <button class="images" id="leftimage" type="button">
+                <div class="frame" id="leftframe"></div>
+                <span class="caption" id="leftcaption"></span>
+            </button>
+
+
+
+            <button class="images" id="rightimage" type="button">
+                <div class="frame" id="rightframe"></div>
+                <span class="caption" id="rightcaption"></span>
+            </button>  
+    
+        </div>
+
+
+    </div>
+
+<div id="result" class="hidden">
+    <div id="map"></div>
+    <p class="coords" id="resultcoords"></p>
+    <button class="retrybtn" id="retrybtn" type="button">Try Again</button>
+</div>
+
+
+
+
+
+<footer class="footer">
+    <p>@ 2026 GEO-DUDE <br> 
+    Made with &lt;3 by <a href="https://github.com/EVERYDAY-ARADHY">Aradhy Shukla</a></p>
+    <button type="button" class="howbtn" id="howbtn"> How Does This Work? </button>
+    <p class="howtext hidden" id="howtext">We dont really guess where you are, we just use ur IP :D</p>
+</footer>
+
+
+
+
+
+
+
+
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+
+</body>
+
+</html>
