@@ -458,6 +458,8 @@ margin-bottom: 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    cursor: move;
+    user-select: none;
 }
 
 
@@ -508,7 +510,7 @@ margin-bottom: 12px;
 
 
 
-.popuptruee {
+.popupyes {
     background:linear-gradient(180deg, #ffffff 0%, #ece9d8 100%);
     color: #000000;
     font-family: "Tahoma", Arial, sans-serif;
@@ -522,7 +524,7 @@ margin-bottom: 12px;
 
 
 
-.popuptrueehover {
+.popupyes:hover {
     border-color: #e59700;
 
 }  

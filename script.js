@@ -316,13 +316,103 @@ document.getElementById("retrybtn").addEventListener("click", () => {
     loadPair();
 });
 
+loadPair();
 
 
+const howModal = document.getElementById("how");
 
 
 
 document.getElementById("howbtn").addEventListener("click", () => {
-    document.getElementById("howtext").classList.toggle("hidden");
-}
-);
-loadPair();
+    howModal.classList.remove("hidden");
+});
+
+document.getElementById("howclose").addEventListener("click", () => {
+    howModal.classList.add("hidden");
+});
+
+document.getElementById("howyes").addEventListener("click", () => {
+    howModal.classList.add("hidden");
+    
+
+});
+howModal.addEventListener("click", (event) => {
+    if (event.target === howModal) {
+        howModal.classList.add("hidden");
+    }
+}); 
+
+
+const popupWindow = howModal.querySelector(".popupwindow");
+const popupTitileBar = howModal.querySelector(".popuptitlee");
+
+
+
+
+
+
+
+let isDragging = false;
+let dragOffsetX = 0;
+let dragOffsetY = 0;
+
+popupTitileBar.addEventListener("pointerdown", (event) => {
+    if (e.target.closest("#howclose")) return;
+    isDragging = true;
+
+
+
+
+
+
+
+
+
+
+
+    const rect = popupWindow.getBoundingClientRect();
+    popupWindow.style.position = "fixed";
+    popupWindow.style.left = `${rect.left}px`;
+    popupWindow.style.top = `${rect.top}px`;
+    popupwindow.style.margin = "0";
+
+
+
+    dragOffsetX = event.clientX - rect.left;
+    dragOffsetY = event.clientY - rect.top;
+
+    popupTitileBar.setPointerCapture(event.pointerId);
+});
+
+popupTitileBar.addEventListener("pointermove", (event) => {
+    if (!isDragging) return;
+    popupWindow.style.left = `${event.clientX - dragOffsetX}px`;
+    popupWindow.style.top = `${event.clientY - dragOffsetY}px`;
+});
+
+popupTitileBar.addEventListener("pointerup", (event) => {
+    isDragging = false;
+});
+
+
+
+
+
+
+
+
+/yayyy it movess lessgoo like pretty much does/
+
+
+document.getElementById("howbtn").addEventListener("click", () => {
+    popupWindow.style.position = "";
+    popupWindow.style.left = "";
+    popupWindow.style.top = "";
+    popupWindow.classList.remove("hidden");
+
+
+});
+
+
+
+
