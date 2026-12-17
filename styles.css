@@ -10,6 +10,12 @@
 
 body {
     background-color: #c0c0c0;
+    background-image: url("pixelbg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    image-rendering: pixelated;
     color: #000000;
     font-family: "Times New Roman", Times, serif;
     min-height: 100vh;
@@ -21,7 +27,7 @@ body {
 
 .maincolommn {
     width: 100%;
-    max-width: 500px;
+    max-width: 460px;
     background-color: #ffffff;
     border-top: 2px solid #ffffff;
     border-left: 2px solid #ffffff;
@@ -34,7 +40,7 @@ body {
 
 
     box-shadow: 2px 2px 0px #000000;
-    padding: 0 20px 32px;
+    padding: 0 18px 18px;
 
     text-align: center;
     display: flex;
@@ -48,7 +54,7 @@ body {
 .maincolommn::before {
     content: "GEO-DUDE";
     display: block;
-    width: calc(100% + 40px);
+    width: calc(100% + 36px);
     background: linear-gradient(90deg, #000080, #1084d0);
     color: #ffffff;
     font-family:"tahoma", "ms sans serif", arial, sans-serif;
@@ -56,7 +62,7 @@ body {
     font-weight: bold;
     text-align: left;
     padding: 4px 8px;
-    margin-bottom: 22px;
+    margin-bottom: 14px;
     border-bottom: 2px solid #000080;
 
 
@@ -65,11 +71,11 @@ body {
 
 .title {
     font-family:'Times New Roman', Times, serif;
-    font-size: 3.2rem;
+    font-size: 3.0rem;
     font-weight: bold;
     line-height: 1.05;
     color: #000000;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
     letter-spacing: 0.02rem;
 }
   
@@ -83,8 +89,9 @@ body {
 }
 
 .tagline {
-    font-size: 1.25rem;
-    line-height: 1.3;
+    font-size: 1.05rem;
+margin-bottom: 12px;
+        line-height: 1.3;
     color:#000000;
     margin-bottom: 18px;
 }
@@ -99,8 +106,8 @@ body {
     width: 100%;
     background-color: #c0c0c0;
     color: #000000;
-    padding: 10px 14px;
-    margin-bottom: 18px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
     border-top: 2px solid #808080;
     border-left: 2px solid #808080;
     border-right: 2px solid #ffffff;
@@ -241,13 +248,13 @@ body {
 
 #map {
     width: 100%;
-    height: 250px;
+    height: 200px;
 
     border-top: 2px solid #808080;
     border-left: 2px solid #808080;
     border-right: 2px solid #ffffff;
     border-bottom: 2px solid #ffffff;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 
 }
 
@@ -255,14 +262,14 @@ body {
     font-family: "Courier New", Courier, monospace;
     font-size: 0.8rem;
     color: #000000;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
 
 }
 .feedbackbox {
 
 
 
-    margin-bottom: 14px;
+        margin-bottom: 10px;
 }
 
 .feedbackq {
@@ -339,7 +346,7 @@ body {
 
     box-shadow: 1px 1px 0px #000000;
     cursor: pointer;
-    margin-bottom: 22px;
+    margin-bottom: 14px;
 }
 
 .retrybtn:active {
@@ -410,3 +417,113 @@ body {
         font-size: 2.5rem;
     }
 }
+
+
+
+
+.popup {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.25);
+    display
+: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+
+}
+
+
+
+
+
+.popupwindow {
+    width: 310px;
+    background-color: #ece9d8;
+    border: 3px solid #0055ea;
+    border-radius: 6px 6px 0 0;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.45);
+
+        overflow: hidden;
+        font-family: "Tahoma", Arial, sans-serif;
+}
+
+
+.popuptitlee {
+    background: linear-gradient(180deg,#0055ee 0%, #3593ff 10% , #288eff 22%, #0055ea 100%);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 5px 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+
+
+
+
+
+
+
+.xp-close {
+    width: 21px;
+    height: 21px;
+    background: linear-gradient(180deg, #e97e68 0%, #d44427 100%);
+    color: #ffffff;
+    font-family: "Tahoma", Arial, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    border: 1px solid #ffffff;
+    border-radius: 3px;
+        cursor: pointer;
+    line-height: 1;
+
+}
+
+
+
+.xp-close:hover {
+    background: linear-gradient(180deg, #f39582 0%, #e04d30 100%);
+
+}
+
+
+.popupbody {
+    padding: 18px 16px 14px;
+    text-align: center;
+    color: #000000;
+
+}
+
+
+.popuptext {
+    font-size: 13px;
+    line-height: 1.45;
+    margin-bottom: 16px;
+}
+
+
+
+
+.popuptruee {
+    background:linear-gradient(180deg, #ffffff 0%, #ece9d8 100%);
+    color: #000000;
+    font-family: "Tahoma", Arial, sans-serif;
+    font-size: 12px;
+    padding: 4px 24px;
+    border: 1px solid #003c74;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+
+
+
+.popuptrueehover {
+    border-color: #e59700;
+
+}  
+

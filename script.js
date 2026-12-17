@@ -113,7 +113,7 @@ const pairs = [    {prompt: "Start by clicking your Fav Microcontroller",
     }
     },
     {
-        prompt: "What is your Fav global 501(c)(3) nonprofit network of student-led high school coding club?",
+        prompt: "What is your Fav global nonprofit network of student-led high school coding club?",
         left: {
             name: "Hack Club",
             img: "hackclub.png",
@@ -291,8 +291,10 @@ const feedbackMsg = document.getElementById("feedbackmsg");
 
 document.getElementById("yesbtn").addEventListener("click", () => {
     feedbackMsg.textContent = "HEHE we knew it >:)";
+
     feedbackMsg.classList.remove("hidden");
 });
+
 
 document.getElementById("nobtn").addEventListener("click", () => {
     feedbackMsg.textContent = "OEMJI were sorrry ;-;";
