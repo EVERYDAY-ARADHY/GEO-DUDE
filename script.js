@@ -299,7 +299,8 @@ document.getElementById("yesbtn").addEventListener("click", () => {
 
 document.getElementById("nobtn").addEventListener("click", () => {
     feedbackMsg.textContent = "OEMJI were sorrry ;-;";
-    playSound("sad");
+  playSound("sad");
+  document.getElementById("yesbtn").classlist.add("hidden");
 
     feedbackMsg.classList.remove("hidden");
 });
@@ -313,6 +314,7 @@ document.getElementById("retrybtn").addEventListener("click", () => {
     step = 0;
     guesbox.classList.add("hidden");
     feedbackMsg.classList.add("hidden");
+    document.getElementById("yesbtn").classList.remove("hidden");
 
     document.getElementById("result").classList.add("hidden");
 
@@ -477,3 +479,32 @@ document.addEventListener("click", (event) => {
         playSound("click");
     }
 });
+
+
+
+
+
+
+ let sadTimer = null;
+
+   function playSound(name){
+    const sound = sounds[name];
+    if (!sound) return;
+    
+
+
+
+    if (name === "sad" && sadTimer) {
+        clearTimeout(sadTimer);
+    }
+
+    sound.currentTime = 0;
+    sound.play().catch(() => {});
+
+    if (name === "sad") {
+        sadTimer = setTimeout(() => {
+           sound.pause();
+           sound.currentTime = 0;
+        }, 5000);
+    }
+}
