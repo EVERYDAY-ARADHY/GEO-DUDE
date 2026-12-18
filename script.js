@@ -291,6 +291,7 @@ const feedbackMsg = document.getElementById("feedbackmsg");
 
 document.getElementById("yesbtn").addEventListener("click", () => {
     feedbackMsg.textContent = "HEHE we knew it >:)";
+    playSound("celebrate");
 
     feedbackMsg.classList.remove("hidden");
 });
@@ -298,6 +299,8 @@ document.getElementById("yesbtn").addEventListener("click", () => {
 
 document.getElementById("nobtn").addEventListener("click", () => {
     feedbackMsg.textContent = "OEMJI were sorrry ;-;";
+    playSound("sad");
+
     feedbackMsg.classList.remove("hidden");
 });
 
@@ -305,6 +308,8 @@ document.getElementById("nobtn").addEventListener("click", () => {
 
 
 document.getElementById("retrybtn").addEventListener("click", () => {
+    playSound("startup");
+
     step = 0;
     guesbox.classList.add("hidden");
     feedbackMsg.classList.add("hidden");
@@ -324,6 +329,7 @@ const howModal = document.getElementById("how");
 
 
 document.getElementById("howbtn").addEventListener("click", () => {
+    playSound("fah");
     howModal.classList.remove("hidden");
   popupWindow.style.position = "";
     popupWindow.style.left = "";
@@ -413,3 +419,61 @@ popupTitileBar.addEventListener("pointerup", (event) => {
 
 
 
+
+const sounds = {
+    celebrate: new Audio("sfx/celebrate.mp3"),
+    click: new Audio("sfx/click.mp3"),
+    fah: new Audio("sfx/fah.mp3"),
+    sad: new Audio("sfx/sad.mp3"),
+    startup: new Audio("sfx/startupreal.mp3"),
+    
+
+
+
+};
+
+
+
+
+function playSound(name) {
+    const sound = sounds[name];
+    if (!sound) return;
+        sound.currentTime = 0;
+        sound.play().catch(() => {});
+
+    }
+
+window.addEventListener("load", () => {
+    playSound("startup");
+});
+
+
+let startupPlayed  = false;
+sounds .startup.addEventListener("play", () => {    
+    startupPlayed = true;
+});
+
+
+document.addEventListener("click", (event) => {
+    if (!startupPlayed) {
+        playSound("startup");
+    }
+    if (event.target.closest("button" )) {
+        playSound("click");
+    }
+
+});
+
+
+
+
+document.addEventListener("click", (event) => {
+    if (!startupPlayed){
+        playSound("startup");
+
+    }
+    const btn = event.target.closest("button");
+    if (btn && !["yesbtn", "nobtn", "retrybtn", "howbtn"].includes(btn.id)) {
+        playSound("click");
+    }
+});
