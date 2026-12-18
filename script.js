@@ -325,6 +325,13 @@ const howModal = document.getElementById("how");
 
 document.getElementById("howbtn").addEventListener("click", () => {
     howModal.classList.remove("hidden");
+  popupWindow.style.position = "";
+    popupWindow.style.left = "";
+    popupWindow.style.top = "";
+
+
+
+
 });
 
 document.getElementById("howclose").addEventListener("click", () => {
@@ -357,7 +364,7 @@ let dragOffsetX = 0;
 let dragOffsetY = 0;
 
 popupTitileBar.addEventListener("pointerdown", (event) => {
-    if (e.target.closest("#howclose")) return;
+    if (event.target.closest("#howclose")) return;
     isDragging = true;
 
 
@@ -374,7 +381,7 @@ popupTitileBar.addEventListener("pointerdown", (event) => {
     popupWindow.style.position = "fixed";
     popupWindow.style.left = `${rect.left}px`;
     popupWindow.style.top = `${rect.top}px`;
-    popupwindow.style.margin = "0";
+    popupWindow.style.margin = "0";
 
 
 
@@ -401,17 +408,7 @@ popupTitileBar.addEventListener("pointerup", (event) => {
 
 
 
-/yayyy it movess lessgoo like pretty much does/
-
-
-document.getElementById("howbtn").addEventListener("click", () => {
-    popupWindow.style.position = "";
-    popupWindow.style.left = "";
-    popupWindow.style.top = "";
-    popupWindow.classList.remove("hidden");
-
-
-});
+/*yayyy it movess lessgoo like pretty much does*/
 
 
 
