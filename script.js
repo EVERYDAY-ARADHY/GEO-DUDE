@@ -296,6 +296,7 @@ const feedbackMsg = document.getElementById("feedbackmsg");
 document.getElementById("yesbtn").addEventListener("click", () => {
     feedbackMsg.textContent = "HEHE we knew it >:)";
     playSound("celebrate");
+document.getElementById("nobtn").classList.add("hidden");
 
     feedbackMsg.classList.remove("hidden");
 });
@@ -326,6 +327,7 @@ if (currentFeedbackSound) {
     guesbox.classList.add("hidden");
     feedbackMsg.classList.add("hidden");
     document.getElementById("yesbtn").classList.remove("hidden");
+    document.getElementById("nobtn").classList.remove("hidden");
 
     document.getElementById("result").classList.add("hidden");
 
@@ -388,11 +390,22 @@ popupCount = 0;
 
 }
 
+const MAXX_POPUPS = 32; // 2^5   
+
+
 function spawnClonePopup() {
     playSound("fah");
-    popupCount++;
-    topZIndex++;
+   
+    const currentTotal = 1 + howModal.querySelectorAll(".popup-clone").length;
+    if (currentTotal >= MAXX_POPUPS) return;
 
+    const toSpawn = Math.min(currentTotal, MAXX_POPUPS - currentTotal);
+    const rect = popupWindow.getBoundingClientRect();
+
+    for (let i = 0; i < toSpawn; i++) {
+        popupCount++;
+        topZIndex++;
+        
 
 
 
