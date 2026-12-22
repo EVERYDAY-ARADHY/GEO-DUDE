@@ -40,19 +40,20 @@ const locationpromise = (async function fetchvisitorlocation(){
 
 
 
+// Hi reviewer hope ur having a gud day, ive choosen this as my first main project for hackclub and i gotta admit ive taken "inspiration" from geokittens.com i found it soo funny and decided to recreate it 
+// and yes ive taken ai's help not directly i did generate some bits of code, learnt from it and then tried it thank you for reviewing my project yayyyyyyy TYSMMM <3
 
 
-
-
+// dis guy tries all the apis then gets the valid location data
     for (const endpoint of endpoints) {
         try {
             const res = await fetch(endpoint.url);
-            if (!res.ok) continue;
+            if (!res.ok) continue; // skipps it 
             const data = await res.json();
             const parsed = endpoint.parse(data);
             if (parsed) {
                 userLocation = parsed;
-                return;
+                return;  // if gets it doesnt try 
             }
         } catch (err) {
         }
@@ -131,10 +132,12 @@ const pairs = [    {prompt: "Start by clicking your Fav Microcontroller",
 }
 ];
 
-
+// tracks the round of the quiz and stores it too
 let step = 0;
 let map = null;
 
+
+// cache reference to quiz
 const promptext = document.getElementById("prompttextt");
 const container = document.getElementById("containerr");
 
@@ -149,6 +152,7 @@ const guesbox = document.getElementById("guessbox");
 
 const guesstext = document.getElementById("guesstext");
 
+//
 function renderSide(frameEl, capEl, item) {
     frameEl.innerHTML = "";
     const img = document.createElement("img");
@@ -300,7 +304,8 @@ document.getElementById("yesbtn").addEventListener("click", () => {
 document.getElementById("nobtn").addEventListener("click", () => {
     feedbackMsg.textContent = "OEMJI were sorrry ;-;";
   playSound("sad");
-  document.getElementById("yesbtn").classlist.add("hidden");
+
+  document.getElementById("yesbtn").classList.add("hidden");
 
     feedbackMsg.classList.remove("hidden");
 });
@@ -309,6 +314,12 @@ document.getElementById("nobtn").addEventListener("click", () => {
 
 
 document.getElementById("retrybtn").addEventListener("click", () => {
+if (sadTimer) clearTimeout(sadTimer);
+if (currentFeedbackSound) {
+    currentFeedbackSound.pause();
+    currentFeedbackSound.currentTime = 0;
+    currentFeedbackSound = null;
+}
     playSound("startup");
 
     step = 0;
@@ -327,93 +338,121 @@ loadPair();
 
 
 const howModal = document.getElementById("how");
+  const popupWindow = howModal.querySelector(".popupwindow");
+  
+  
+  let popupCount = 0;
+  let topZIndex = 1000;
 
+
+  function makeDraggable(winEl) {
+    const titleBar = winEl.querySelector(".popuptitlee");
+    let isDragging = false;
+    let dragOffsetX = 0;
+    let dragOffsetY = 0;
+
+    titleBar.addEventListener("pointerdown", (event) => {
+        if (event.target.closest(".xp-close")) return;
+        isDragging = true;
+        topZIndex++;
+        winEl.style.zIndex = topZIndex;
+
+        const rect = winEl.getBoundingClientRect();
+        winEl.style.position = "fixed";
+        winEl.style.left = `${rect.left}px`;
+        winEl.style.top = `${rect.top}px`;
+        winEl.style.margin = "0";
+
+        dragOffsetX = event.clientX - rect.left;
+        dragOffsetY = event.clientY - rect.top;
+
+        titleBar.setPointerCapture(event.pointerId);
+    });
+
+    titleBar.addEventListener("pointermove", (event) => {
+        if (!isDragging) return;
+        winEl.style.left = `${event.clientX - dragOffsetX}px`;
+        winEl.style.top = `${event.clientY - dragOffsetY}px`;
+    });
+
+    titleBar.addEventListener("pointerup", (event) => {
+        isDragging = false;
+    });
+}
+
+
+function closeAllPopups() {
+    howModal.querySelectorAll(".popup-clone").forEach((el) => el.remove());
+howModal.classList.add("hidden");
+popupCount = 0;
+
+}
+
+function spawnClonePopup() {
+    playSound("fah");
+    popupCount++;
+    topZIndex++;
+
+
+
+
+
+    const clone = popupWindow.cloneNode(true);
+    clone.classList.add("popup-clone");
+    clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+
+
+    const rect = popupWindow.getBoundingClientRect();
+    const offset = (popupCount %     10) * 26;
+
+    clone.style.position = "fixed";
+    clone.style.left = `${Math.min(rect.left + offset, window.innerWidth - rect.width-    10)}px`;
+    clone.style.top = `${Math.min(rect.top + offset, window.innerHeight - rect.height- 10)}px`;
+
+    clone.style.margin = "0";
+    clone.style.zIndex = topZIndex;
+
+clone.querySelector(".xp-close").addEventListener("click", spawnClonePopup);
+
+
+
+clone.querySelector(".popupyes").addEventListener("click", closeAllPopups);
+
+
+makeDraggable(clone);
+howModal.appendChild(clone);
+
+
+
+}
+
+
+makeDraggable(popupWindow);
 
 
 document.getElementById("howbtn").addEventListener("click", () => {
     playSound("fah");
-    howModal.classList.remove("hidden");
-  popupWindow.style.position = "";
+    popupWindow.style.position = "";
     popupWindow.style.left = "";
     popupWindow.style.top = "";
-
-
+    popupWindow.style.margin = "";
+    popupWindow.style.zIndex = "";
+    howModal.classList.remove("hidden");
 
 
 });
 
-document.getElementById("howclose").addEventListener("click", () => {
-    howModal.classList.add("hidden");
-});
 
-document.getElementById("howyes").addEventListener("click", () => {
-    howModal.classList.add("hidden");
-    
+document.getElementById("howclose").addEventListener("click", spawnClonePopup);
+document.getElementById("howyes").addEventListener("click", closeAllPopups);
 
-});
+
 howModal.addEventListener("click", (event) => {
     if (event.target === howModal) {
-        howModal.classList.add("hidden");
+        closeAllPopups();
     }
-}); 
 
-
-const popupWindow = howModal.querySelector(".popupwindow");
-const popupTitileBar = howModal.querySelector(".popuptitlee");
-
-
-
-
-
-
-
-let isDragging = false;
-let dragOffsetX = 0;
-let dragOffsetY = 0;
-
-popupTitileBar.addEventListener("pointerdown", (event) => {
-    if (event.target.closest("#howclose")) return;
-    isDragging = true;
-
-
-
-
-
-
-
-
-
-
-
-    const rect = popupWindow.getBoundingClientRect();
-    popupWindow.style.position = "fixed";
-    popupWindow.style.left = `${rect.left}px`;
-    popupWindow.style.top = `${rect.top}px`;
-    popupWindow.style.margin = "0";
-
-
-
-    dragOffsetX = event.clientX - rect.left;
-    dragOffsetY = event.clientY - rect.top;
-
-    popupTitileBar.setPointerCapture(event.pointerId);
 });
-
-popupTitileBar.addEventListener("pointermove", (event) => {
-    if (!isDragging) return;
-    popupWindow.style.left = `${event.clientX - dragOffsetX}px`;
-    popupWindow.style.top = `${event.clientY - dragOffsetY}px`;
-});
-
-popupTitileBar.addEventListener("pointerup", (event) => {
-    isDragging = false;
-});
-
-
-
-
-
-
 
 
 /*yayyy it movess lessgoo like pretty much does*/
@@ -456,18 +495,6 @@ sounds .startup.addEventListener("play", () => {
 });
 
 
-document.addEventListener("click", (event) => {
-    if (!startupPlayed) {
-        playSound("startup");
-    }
-    if (event.target.closest("button" )) {
-        playSound("click");
-    }
-
-});
-
-
-
 
 document.addEventListener("click", (event) => {
     if (!startupPlayed){
@@ -485,14 +512,24 @@ document.addEventListener("click", (event) => {
 
 
 
- let sadTimer = null;
 
-   function playSound(name){
+
+let sadTimer = null;
+let currentFeedbackSound = null;
+
+function playSound(name) {
     const sound = sounds[name];
     if (!sound) return;
-    
 
 
+    if (name === "celebrate" || name === "sad") {
+        if (currentFeedbackSound && !currentFeedbackSound.paused) {
+            return;
+
+
+        }
+        currentFeedbackSound = sound;
+    }
 
     if (name === "sad" && sadTimer) {
         clearTimeout(sadTimer);
@@ -503,8 +540,27 @@ document.addEventListener("click", (event) => {
 
     if (name === "sad") {
         sadTimer = setTimeout(() => {
-           sound.pause();
-           sound.currentTime = 0;
+            sound.pause();
+            sound.currentTime = 0;
+            currentFeedbackSound = null;
         }, 5000);
     }
 }
+
+
+
+
+
+
+
+
+sounds.celebrate.addEventListener("ended", () => {
+    currentFeedbackSound = null;
+});
+
+sounds.sad.addEventListener("ended", () => {
+    currentFeedbackSound = null;
+}); 
+
+
+
