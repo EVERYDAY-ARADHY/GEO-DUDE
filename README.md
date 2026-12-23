@@ -1,23 +1,26 @@
+''' text
 ███████    ███████    ███████                ██████     █     █    ██████     ███████
 █          █          █     █                █     █    █     █    █     █    █
 █          █          █     █                █     █    █     █    █     █    █
 █     █    ███        █     █    ███████     █     █    █     █    █     █    ███
 █     █    █          █     █                █     █    █     █    █     █    █
 ███████    ███████    ███████                ██████     ███████    ██████     ███████
-
+'''
 
 
 It is a Prank website based on the iconic Internet Explorer kinda theme which only pretends to guess ur location by ur choice on 4 questions, but actually it just uses IP :D
 
 Built as my first main project for Hack Club (heavily inspired by [geokittens.com](https://geokittens.com)).
 
+
+```text
 ███████    ███████     █████     ███████    █     █    ██████     ███████    ███████
 █          █          █     █       █       █     █    █     █    █          █      
 █          █          █     █       █       █     █    █     █    █          █      
 ███        ███        ███████       █       █     █    ██████     ███        ███████
 █          █          █     █       █       █     █    █   █      █                █
 █          ███████    █     █       █       ███████    █    █     ███████    ███████
-
+'''
 
 * **MULTIPLE ROUND QUIZZ:** Pick bw many rounds while the site narrows you down from *Earth → Country → State/City → Exact Coordinates*.
 * **Fallbacks  :** Automatically tries three free geolocation APIs (`ipapi.co`, `ipwho.is`, and `freeipapi.com`) hence still works on adblockers and stuff
@@ -28,12 +31,14 @@ Built as my first main project for Hack Club (heavily inspired by [geokittens.co
 
 ---
 
+```text
 ██████     █     █    ███████    █          ███████                █     █    ███████    ███████    █     █
 █     █    █     █       █       █             █                   █     █       █          █       █     █
 █     █    █     █       █       █             █                   █     █       █          █       █     █
 ██████     █     █       █       █             █                   █  █  █       █          █       ███████
 █     █    █     █       █       █             █                   █ █ █ █       █          █       █     █
 ██████     ███████    ███████    ███████       █                   ██   ██    ███████       █       █     █
+'''
 
 * HTML5, CSS3, Vanilla JavaScript
 * [Leaflet.js](https://leafletjs.com/) + OpenStreetMap for the interactive map
@@ -43,13 +48,15 @@ Built as my first main project for Hack Club (heavily inspired by [geokittens.co
 
 
 
-
+```text
 ███████    ███████    ██████     █     █    ███████    ███████    █     █    ██████     ███████
 █             █       █     █    █     █    █             █       █     █    █     █    █      
 █             █       █     █    █     █    █             █       █     █    █     █    █      
 ███████       █       ██████     █     █    █             █       █     █    ██████     ███    
       █       █       █   █      █     █    █             █       █     █    █   █      █      
 ███████       █       █    █     ███████    ███████       █       ███████    █    █     ███████
+''' 
+```text
 GEO-DUDE
 ├── index.html          # Main layout & popup modal markup
 ├── styles.css          # Retro Windows 95/XP styling & layout
@@ -61,3 +68,4 @@ GEO-DUDE
     ├── celebrate.mp3
     ├── sad.mp3
     └── fah.mp3
+    '''
