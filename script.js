@@ -21,7 +21,9 @@ const locationpromise = (async function fetchvisitorlocation(){
 
 
 
-        { 
+
+
+         { 
             url: "https://ipwho.is/",
             parse: (d) => 
                 d.success
@@ -119,6 +121,8 @@ const pairs = [    {prompt: "Start by clicking your Fav Microcontroller",
             name: "Hack Club",
             img: "hackclub.png",
 
+
+            // no otherr option in mind thann hackclub lessgooooooooooo
 
             fallbackSvg: `<svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="6"/><path d="M18 14 V34 M18 24 C18 20, 29 20, 29 25 V34" stroke-width="3.2"/></svg>`
     },
@@ -239,7 +243,7 @@ function handleChoice() {
     }, 200);
 }
 
-
+// to lazy to add comments ;-; imsorry 
 
 async function revealMap() {
     document.getElementById("quiz").classList.add("hidden");
@@ -276,13 +280,19 @@ async function revealMap() {
     L.circleMarker([userLocation.lat, userLocation.lon], {
         radius: 9,
         color: "#000080",
-        fillColor: "#cc0000",
+           fillColor: "#cc0000",
+        
     fillOpacity: 0.9   
 }).addTo(map); 
 }
 
 
 document.getElementById("leftimage").addEventListener("click", handleChoice);
+
+
+
+
+
 
 
 
@@ -391,7 +401,7 @@ popupCount = 0;
 }
 
 const MAXX_POPUPS = 32; // 2^5   
-
+ 
 
 function spawnClonePopup() {
     playSound("fah");
@@ -415,11 +425,19 @@ function spawnClonePopup() {
     clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
 
 
-    const rect = popupWindow.getBoundingClientRect();
-    const offset = (popupCount %     10) * 26;
+    
+    const offset = (popupCount %     12) * 26;
+
+
+
+
+
+
+
+    const jitterX = Math.floor(popupCount / 12) * 45;
 
     clone.style.position = "fixed";
-    clone.style.left = `${Math.min(rect.left + offset, window.innerWidth - rect.width-    10)}px`;
+    clone.style.left = `${Math.min(rect.left + offset + jitterX, window.innerWidth - rect.width-    10)}px`;
     clone.style.top = `${Math.min(rect.top + offset, window.innerHeight - rect.height- 10)}px`;
 
     clone.style.margin = "0";
@@ -435,7 +453,7 @@ clone.querySelector(".popupyes").addEventListener("click", closeAllPopups);
 makeDraggable(clone);
 howModal.appendChild(clone);
 
-
+    }
 
 }
 
@@ -468,6 +486,9 @@ howModal.addEventListener("click", (event) => {
 });
 
 
+
+
+
 /*yayyy it movess lessgoo like pretty much does*/
 
 
@@ -485,6 +506,8 @@ const sounds = {
 
 
 };
+
+
 
 
 
@@ -573,7 +596,15 @@ sounds.celebrate.addEventListener("ended", () => {
 
 sounds.sad.addEventListener("ended", () => {
     currentFeedbackSound = null;
-}); 
+});
 
 
 
+
+
+
+// sfx all deez
+
+
+
+                    
