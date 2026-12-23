@@ -10,7 +10,7 @@
 
 It is a Prank website based on the iconic Internet Explorer kinda theme which only pretends to guess ur location by ur choice on 4 questions, but actually it just uses IP :D
 
-Built as my first main project for Hack Club (heavily inspired by [geokittens.com](https://geokittens.com)).
+Built as my first main project for Hack Club (heavily inspired by [geokittens.com].
 
 
 ```text
